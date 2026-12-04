@@ -15,13 +15,13 @@ Apartment complexes usually manage tenants, rent, maintenance, complaints, visit
 
 | Layer | Technology |
 |---|---|
-| Frontend | React, React Router, Axios |
+| Frontend | React 18, React Router, Axios (built with Vite) |
 | Backend | Node.js, Express.js (MVC) |
 | Database | MongoDB (Atlas), Mongoose |
-| Auth | JWT, bcrypt |
+| Auth | JWT, bcrypt (bcryptjs) |
 | Scheduling | node-cron (rent reminders) |
-| PDF generation | pdfkit / puppeteer (rent receipts) |
-| Testing | Jest/Mocha, Supertest, Cypress/Playwright |
+| PDF generation | Built-in PDF writer, `server/src/utils/simplePdf.js` (rent receipts) |
+| Testing | Jest, Supertest and mongodb-memory-server (unit/API tests in CI); k6 (load test) |
 
 ## Getting Started
 
@@ -123,9 +123,10 @@ The API and the client are deployed on Render's free tier with MongoDB Atlas; `r
 | `4-Architecture` | Architecture & Design Specification (component, sequence, API design) and use case diagram |
 | `5-Project-Screenshots` | GitHub Project creation, backlog and sprint screenshots |
 | `6-Copilot` | AI-assisted (Copilot) code screenshots and links |
-| `7-Testing-Tools` | Testing tools used and test results |
+| `7-Testing-Tools` | Load testing with k6 and its results (unit/API test reports are in `docs/`) |
 | `8-Deployment` | Deployment steps, infrastructure and environment setup |
 | `9-Demo` | Sprint demo videos |
+| `docs` | Test case document, unit test report, system validation report, code and branch coverage reports |
 
 ## Project Board
 
@@ -145,6 +146,9 @@ Backlog and sprint planning: https://github.com/orgs/PES-SE-TeamH14/projects/1
 
 ## Version History
 
+- 0.5 — Test case document, unit test, validation and coverage reports (6 Nov 2026)
+- 0.4 — Sprint 2 delivered, demo video, deviations documented, code freeze (26–30 Oct 2026)
+- 0.3 — Sprint 1 delivered and demo video (19–23 Oct 2026)
 - 0.2 — Backlog, sprint plan, WBS, updated SRS diagram and Test Plan (13 Oct 2026)
 - 0.1 — SRS, Test Plan and Architecture & Design Specification (28 Sept 2026)
 
