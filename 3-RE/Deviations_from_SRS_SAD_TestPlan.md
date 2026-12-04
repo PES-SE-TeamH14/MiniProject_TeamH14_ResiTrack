@@ -27,6 +27,14 @@ Each row was checked against the code. The "Status" column says whether the chan
 | D-8 | Tools: Jest/Mocha, Supertest, **Cypress/Playwright**. | API and unit tests use Jest + Supertest + mongodb-memory-server and run in CI. There are **no automated browser (Cypress/Playwright) tests** in the repository. UI test cases (e.g. TC-09 Kanban drag, TC-NFR-06 at 375px) were run manually in a browser. The Sprint-1 demo video was recorded with a Playwright script, which is not part of the test suite. |
 | D-9 | TC-NFR-07: timed usability test with a first-time admin. | Protocol and pre-test walkthrough are in `2-Test-Planning/TC-NFR-07_Onboarding_Usability_Test.md`. The sessions with first-time users still need to be run and recorded there (#26). |
 
-## 4. To be completed by the module owners
+## 4. Visitors and complaints (FR-08, FR-13)
+
+| # | Document says | Delivered | Why | Req / issue | Status |
+|---|---|---|---|---|---|
+| D-10 | `POST /api/visitors`: **Resident** only (SAD §3.2). | Residents **and Admin** can log a visitor. Added `GET /api/visitors` (Admin) to view the visitor log. | The admin logs walk-in visitors at the gate and needs to see the log; the SAD listed only the create endpoint. | FR-08 #13 | On `master` (PR #34) |
+| D-11 | `POST /api/complaints`: **Resident** only (SAD §3.2). | Residents **and Admin** can file. Added `GET /api/complaints` (Resident, Admin, Maintenance) and `PATCH /api/complaints/:id/status` (Admin, Maintenance) with a status history; Admin status changes are written to the audit log. | FR-13 requires residents to **track resolution status**, which needs a list endpoint and a way for staff to change the status. | FR-13 #14, NFR-10 #15 | On `master` (PR #35, #43) |
+| D-12 | FR-13: tenants track **their** complaints. | Known limitation: a complaint does not record who filed it, so `GET /api/complaints` returns every complaint to every resident. | Not caught in Sprint 1. Fix: store the filing user on the complaint and return only a resident's own complaints. | FR-13 #14 | Not fixed |
+
+## 5. To be completed by the module owners
 
 Team members: add any other deviation in your own modules (rent, reminders, receipts, documents, visitors, complaints, deployment, performance) as new rows above before the code freeze.
